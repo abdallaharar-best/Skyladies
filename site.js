@@ -1,11 +1,11 @@
-const WA='https://wa.me/971559174451';
+const WA='book.html';
 const pages=[['index.html','Home'],['about.html','About Us'],['experiences.html','Club Experiences'],['contact.html','Contact Us']];
 const cur=document.body.dataset.page;
 const isHome=cur==='index.html';
 const subNav=[['index.html','Home'],['about.html','About Us'],['experiences.html','Club Experiences'],['contact.html','Contact Us']];
 const navLinks=isHome?pages.map(([h,t])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${t}</a>`).join(''):subNav.map(([h,t],i)=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${t}</a>`).join('');
-const btns=isHome?`<a class="btn" href="${WA}">Book Pool Access</a><a class="btn" href="${WA}">Book a Class</a>`:`<a class="btn" href="${WA}">Book Now</a>`;
-document.body.insertAdjacentHTML('afterbegin',`<header class="${isHome?'home':'sub'}"><a class="logo" href="index.html"><img src="images/logo.svg" alt="Sky Ladies Club" width="85" height="55"></a>
+const btns=`<a class="btn" href="${WA}">Book Now</a>`;
+document.body.insertAdjacentHTML('afterbegin',`<header class="sub"><a class="logo" href="index.html"><img src="images/logo.svg" alt="Sky Ladies Club" width="85" height="55"></a>
 <nav id="nav">${navLinks}</nav>
 <div class="hbtns">${btns}</div>
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></header>`);
@@ -16,7 +16,7 @@ document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>se
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 addEventListener('resize',()=>{if(innerWidth>960)setMenu(false)});
 document.body.insertAdjacentHTML('beforeend',`<section class="cta"><h2>Begin your <b>ascent</b></h2><p>Reserve a pool session or explore experiences across the club.</p>
-<div class="btns"><a class="btn" href="${WA}">Book Pool Access</a><a class="btn" href="${WA}">Book a Class</a></div></section>
+<div class="btns">${isHome?`<a class="btn" href="${WA}">Book Now</a>`:`<a class="btn" href="${WA}">Book Pool Access</a><a class="btn" href="${WA}">Book a Class</a>`}</div></section>
 <footer><div class="wrap"><div><a class="fbrand" href="index.html"><img src="images/logo.svg" alt="Sky Ladies Club" width="85" height="55"></a><p>Ladies-Only Rooftop Pool &amp; Studios in Sharjah</p></div>
 <div><h4>Explore</h4>${pages.slice(0,3).map(([h,t])=>`<a href="${h}">${t}</a>`).join('')}<a href="contact.html">Contact Us</a></div>
 <div><h4>Address</h4><p>Floor S3, Al Nisr Plaza, Al Majaz 3<br>Sharjah, UAE</p><h4>Get in touch</h4><a href="tel:+971559174451">+971 55 917 4451</a><a href="mailto:skyladiesclub.shj@gmail.com">skyladiesclub.shj@gmail.com</a></div>

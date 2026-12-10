@@ -473,3 +473,9 @@ body[data-page="book.html"] .cta{display:none}
 .fsec.club .btn:first-child:last-child{width:100%!important}
 .contact .wrap.split .cl .hrs p{font-size:16px!important;line-height:1.8!important}
 }
+
+/* booking banner (bright photo needs a little more shade for the white title) + call/mail links */
+.hero.bookhero::before{background:linear-gradient(rgba(14,26,38,.30),rgba(14,26,38,.44))!important;display:block!important}
+.hero.bookhero h1{position:relative;z-index:2;color:#fff;text-shadow:0 1px 18px rgba(0,0,0,.28)}
+.contact .cl .cd a,footer a[href^="tel:"],footer a[href^="mailto:"]{color:inherit;text-decoration:none}
+.contact .cl .cd a:hover,footer a[href^="tel:"]:hover,footer a[href^="mailto:"]:hover{text-decoration:underline;text-underline-offset:4px}
